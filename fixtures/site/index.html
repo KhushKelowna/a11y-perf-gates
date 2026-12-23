@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maple Learning: courses</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#ffffff;--text:#1c1c1c;--muted:#5a5a5a;--accent:#0b57b7;--on-accent:#ffffff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--text:#f0f0f0;--muted:#b5b5b5;--accent:#8ab8ff;--on-accent:#10131a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:8px 0}
+nav a{padding:8px 0}
+.muted{color:var(--muted)}
+label{display:block;margin:12px 0 4px}
+input{font:inherit;width:100%;max-width:320px;padding:8px;border:1px solid var(--muted);background:var(--bg);color:var(--text)}
+button{font:inherit;padding:10px 16px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent)}
+img{display:block;max-width:100%;height:auto}
+.courses{display:grid;gap:12px;padding:0;list-style:none}
+.courses li{border:1px solid var(--muted);border-radius:6px;padding:12px}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Main"><a href="#courses">Courses</a> <a href="#progress">Progress</a> <a href="#help">Help</a></nav>
+<h1>Pick up where you left off</h1>
+<p class="muted">You finished 3 of 8 lessons in Fractions this week.</p>
+<img src="/chart.svg" width="640" height="200" alt="Lessons finished per day: Monday 1, Wednesday 2">
+<form id="search" action="#courses">
+<label for="q">Find a course</label>
+<input id="q" name="q" type="text" autocomplete="off">
+<p><button type="submit">Search</button></p>
+</form>
+<h2 id="courses">Your courses</h2>
+<ul class="courses">
+<li><a href="#fractions">Fractions</a> <span class="muted">Due Friday</span></li>
+<li><a href="#planets">Planets</a> <span class="muted">Due Monday</span></li>
+<li><a href="#poems">Writing poems</a> <span class="muted">No due date</span></li>
+</ul>
+<h2 id="help">Help</h2>
+<p>Ask your teacher, or read the <a href="#guide">student guide</a>.</p>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
