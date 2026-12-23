@@ -1,0 +1,50 @@
+name: Backfill (temporary)
+# One-off: measures the site's past commits on GitHub's machines and prints the records.
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        commit:
+          - ac0772bd7ab6281a47c2978cf231aae1ed45c413
+          - 750183d9a2336916db0bba5dd75d735ac5dd2029
+          - 19a591aa46e97411256c87ffcb00c4c4296641ec
+          - 1071da626b82e0c7b67ab09178cfc8806f94dc2a
+          - 300c732298a6d638985505227c42ee65a3bf5244
+          - 62095f2a43aab9243823aed7bd6da004463ba5d9
+          - 279d93c63dc3b8d3b78689aecfacaa5e9802ee45
+          - 9154faf9d4e22f39fd91fd722eeb98f25acecd18
+          - 7db933d5cab0f4fb84f93311b9ce411668a53ac9
+          - d54c3198380f2f776abeecab23bc5a73817e158f
+          - b3a82218587a7e102f11d556f7914e716b970d82
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: radar
+          POSTGRES_PASSWORD: radar
+          POSTGRES_DB: radar_trend
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U radar"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://radar:radar@localhost:5432/radar_trend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run history -- --commit ${{ matrix.commit }}
+      - run: echo "RECORD $(gzip -c data/history/github-actions/*.json | base64 -w0)"

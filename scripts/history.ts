@@ -1,6 +1,7 @@
 /**
  * Measures the site's main-branch commits that have no record yet (REQ-TREND-001, REQ-CI-003).
- * npm run history -- [--repo <checkout>] [--limit 20]
+ * npm run history -- [--repo <checkout>] [--limit 20] [--commit <full sha>]
+ * `--commit` measures that commit again and replaces its record.
  * Needs DATABASE_URL. Without --repo it clones the repository from trend.yaml.
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
@@ -36,7 +37,7 @@ function stop(server: ChildProcess): void {
 }
 
 async function main(): Promise<void> {
-  const { values } = parseArgs({ options: { repo: { type: "string" }, limit: { type: "string", default: "20" } } });
+  const { values } = parseArgs({ options: { repo: { type: "string" }, limit: { type: "string", default: "20" }, commit: { type: "string" } } });
   const limit = z.coerce.number().int().positive().parse(values.limit);
   const gates = parseConfig(await readFile("gates.yaml", "utf8"));
   const trend = parseTrendConfig(await readFile("trend.yaml", "utf8"));
@@ -49,8 +50,9 @@ async function main(): Promise<void> {
 
   const known = new Set((await readRecords()).filter((r) => r.environment === environment).map((r) => r.commit));
   const commits = parseLog(git("log", "--first-parent", "--format=%H%x09%cI%x09%s", `${trend.since}^..HEAD`));
-  const missing = commits.filter((c) => !known.has(c.commit)).slice(0, limit);
-  console.log(`${missing.length} of ${commits.length} commits have no ${environment} record.`);
+  const missing = commits.filter((c) => (values.commit ? c.commit === values.commit : !known.has(c.commit))).slice(0, limit);
+  if (values.commit && missing.length === 0) throw new Error(`${values.commit} is not on ${trend.branch} since ${trend.since}`);
+  console.log(`Measuring ${missing.length} of ${commits.length} commits (${environment}).`);
 
   for (const commit of missing) {
     console.log(`${commit.commit.slice(0, 7)} ${commit.title}`);
