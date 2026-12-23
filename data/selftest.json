@@ -1,0 +1,251 @@
+{
+  "ranAt": "2026-12-23T07:48:18.619Z",
+  "environment": "local",
+  "outcomes": [
+    {
+      "id": "missing-label",
+      "kind": "accessibility",
+      "change": "The search box loses its label",
+      "expected": "blocked",
+      "reason": "label",
+      "blockedBy": [
+        "label"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "low-contrast-dark",
+      "kind": "accessibility",
+      "change": "Grey text gets darker, which is unreadable in dark mode only",
+      "expected": "blocked",
+      "reason": "color-contrast",
+      "blockedBy": [
+        "color-contrast"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "missing-alt",
+      "kind": "accessibility",
+      "change": "The progress chart loses its text description",
+      "expected": "blocked",
+      "reason": "image-alt",
+      "blockedBy": [
+        "image-alt"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "missing-language",
+      "kind": "accessibility",
+      "change": "The page no longer says which language it is in",
+      "expected": "blocked",
+      "reason": "html-has-lang",
+      "blockedBy": [
+        "html-has-lang"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "empty-button",
+      "kind": "accessibility",
+      "change": "The search button becomes an icon without a name",
+      "expected": "blocked",
+      "reason": "button-name",
+      "blockedBy": [
+        "button-name"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "tiny-targets",
+      "kind": "accessibility",
+      "change": "Two icon buttons are too small and too close to tap",
+      "expected": "blocked",
+      "reason": "target-size",
+      "blockedBy": [
+        "target-size"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "mouse-only-button",
+      "kind": "accessibility",
+      "change": "A new button is built from a div that only works with a mouse",
+      "expected": "blocked",
+      "reason": "keyboard-unreachable",
+      "blockedBy": [
+        "keyboard-unreachable"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "no-focus-outline",
+      "kind": "accessibility",
+      "change": "The focus outline is removed because it looks untidy",
+      "expected": "blocked",
+      "reason": "focus-not-visible",
+      "blockedBy": [
+        "focus-not-visible"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "keyboard-trap",
+      "kind": "accessibility",
+      "change": "The search box keeps keyboard focus and never lets go",
+      "expected": "blocked",
+      "reason": "keyboard-trap",
+      "blockedBy": [
+        "keyboard-trap"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "sideways-scroll",
+      "kind": "accessibility",
+      "change": "A fixed-width banner makes the page scroll sideways when zoomed in",
+      "expected": "blocked",
+      "reason": "reflow",
+      "blockedBy": [
+        "reflow"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "useless-alt",
+      "kind": "accessibility",
+      "change": "The chart's description becomes \"chart.svg image\", which tells a blind student nothing",
+      "expected": "missed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "wrong-reading-order",
+      "kind": "accessibility",
+      "change": "Courses are shown in one order but read aloud in another",
+      "expected": "missed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "colour-only",
+      "kind": "accessibility",
+      "change": "A late course is marked only with a red border",
+      "expected": "missed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "unchanged-a11y",
+      "kind": "accessibility",
+      "change": "Nothing changed",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "new-text",
+      "kind": "accessibility",
+      "change": "The heading is reworded",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "new-course",
+      "kind": "accessibility",
+      "change": "A course is added to the list, built like the others",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "custom-focus",
+      "kind": "accessibility",
+      "change": "The focus outline is replaced by a visible box shadow",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "heavy-library",
+      "kind": "performance",
+      "change": "A large JavaScript library is added for one small feature",
+      "expected": "blocked",
+      "reason": "script-kb",
+      "blockedBy": [
+        "script-kb",
+        "total-kb"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "frozen-page",
+      "kind": "performance",
+      "change": "Start-up code keeps the page from reacting to taps",
+      "expected": "blocked",
+      "reason": "tbt",
+      "blockedBy": [
+        "tbt"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "late-content",
+      "kind": "performance",
+      "change": "The page waits for a slow script before it shows anything",
+      "expected": "blocked",
+      "reason": "lcp",
+      "blockedBy": [],
+      "asExpected": false
+    },
+    {
+      "id": "jumping-page",
+      "kind": "performance",
+      "change": "A banner appears late and pushes the page down",
+      "expected": "blocked",
+      "reason": "cls",
+      "blockedBy": [
+        "cls"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "huge-image",
+      "kind": "performance",
+      "change": "An uncompressed image is added to the page",
+      "expected": "blocked",
+      "reason": "total-kb",
+      "blockedBy": [
+        "total-kb"
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "unchanged-performance",
+      "kind": "performance",
+      "change": "Nothing changed",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    },
+    {
+      "id": "small-script",
+      "kind": "performance",
+      "change": "A 4 KB script is added",
+      "expected": "passed",
+      "reason": null,
+      "blockedBy": [],
+      "asExpected": true
+    }
+  ]
+}
