@@ -1,7 +1,6 @@
 node_modules/
 coverage/
 dist/
-site/
+/site/
 .cache/
-reports/
-.selftest/
+/reports/

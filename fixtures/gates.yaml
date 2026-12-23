@@ -1,0 +1,17 @@
+# The action's own test uses the real rules on the fixture site's one page.
+site: Fixture
+pages:
+  - { id: home, path: /, ready: h1 }
+accessibility:
+  views:
+    - { id: desktop-light, width: 1280, height: 800, scheme: light }
+    - { id: mobile-dark, width: 390, height: 844, scheme: dark }
+performance:
+  runs: 3
+  metrics:
+    lcp: { budget: 2500, amount: 250, percent: 10 }
+    tbt: { budget: 200, amount: 100, percent: 25 }
+    cls: { budget: 0.1, amount: 0.02, percent: 0 }
+    script-kb: { budget: 300, amount: 10, percent: 5 }
+    total-kb: { budget: 600, amount: 25, percent: 5 }
+    requests: { budget: 40, amount: 3, percent: 10 }
