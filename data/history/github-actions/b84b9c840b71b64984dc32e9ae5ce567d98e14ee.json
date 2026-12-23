@@ -1,0 +1,49 @@
+{
+  "commit": "b84b9c840b71b64984dc32e9ae5ce567d98e14ee",
+  "committedAt": "2026-12-23T09:19:31-06:00",
+  "title": "Merge pull request #18 from KhushKelowna/claude/project-thread-vl7evw",
+  "environment": "github-actions",
+  "measuredAt": "2026-12-23T15:44:47.647Z",
+  "runs": 5,
+  "pages": [
+    {
+      "page": "home",
+      "problems": [],
+      "needsReview": 7,
+      "metrics": {
+        "lcp": 1493.253,
+        "tbt": 51.741,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 208.418,
+        "requests": 14
+      }
+    },
+    {
+      "page": "dashboard",
+      "problems": [],
+      "needsReview": 11,
+      "metrics": {
+        "lcp": 1489.267,
+        "tbt": 58.365,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 221.723,
+        "requests": 19
+      }
+    },
+    {
+      "page": "test-detail",
+      "problems": [],
+      "needsReview": 50,
+      "metrics": {
+        "lcp": 1502.176,
+        "tbt": 55.526,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 215.436,
+        "requests": 15
+      }
+    }
+  ]
+}

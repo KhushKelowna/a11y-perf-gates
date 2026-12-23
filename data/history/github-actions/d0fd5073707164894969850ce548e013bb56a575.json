@@ -1,0 +1,49 @@
+{
+  "commit": "d0fd5073707164894969850ce548e013bb56a575",
+  "committedAt": "2026-12-23T09:20:14-06:00",
+  "title": "Merge pull request #19 from KhushKelowna/claude/project-thread-rqdun3",
+  "environment": "github-actions",
+  "measuredAt": "2026-12-23T15:48:03.478Z",
+  "runs": 5,
+  "pages": [
+    {
+      "page": "home",
+      "problems": [],
+      "needsReview": 7,
+      "metrics": {
+        "lcp": 1502.703,
+        "tbt": 52.218,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 208.417,
+        "requests": 14
+      }
+    },
+    {
+      "page": "dashboard",
+      "problems": [],
+      "needsReview": 11,
+      "metrics": {
+        "lcp": 1491.065,
+        "tbt": 57.944,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 221.729,
+        "requests": 19
+      }
+    },
+    {
+      "page": "test-detail",
+      "problems": [],
+      "needsReview": 50,
+      "metrics": {
+        "lcp": 1504.207,
+        "tbt": 57.193,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 215.439,
+        "requests": 15
+      }
+    }
+  ]
+}

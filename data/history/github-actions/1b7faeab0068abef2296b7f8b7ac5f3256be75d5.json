@@ -1,0 +1,49 @@
+{
+  "commit": "1b7faeab0068abef2296b7f8b7ac5f3256be75d5",
+  "committedAt": "2026-12-23T09:30:25-06:00",
+  "title": "Merge pull request #20 from KhushKelowna/claude/project-thread-xuv2c5",
+  "environment": "github-actions",
+  "measuredAt": "2026-12-23T15:51:20.556Z",
+  "runs": 5,
+  "pages": [
+    {
+      "page": "home",
+      "problems": [],
+      "needsReview": 7,
+      "metrics": {
+        "lcp": 1490.609,
+        "tbt": 53.307,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 208.418,
+        "requests": 14
+      }
+    },
+    {
+      "page": "dashboard",
+      "problems": [],
+      "needsReview": 11,
+      "metrics": {
+        "lcp": 1489.261,
+        "tbt": 56.939,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 221.736,
+        "requests": 19
+      }
+    },
+    {
+      "page": "test-detail",
+      "problems": [],
+      "needsReview": 50,
+      "metrics": {
+        "lcp": 1501.364,
+        "tbt": 55.858,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 215.437,
+        "requests": 15
+      }
+    }
+  ]
+}
