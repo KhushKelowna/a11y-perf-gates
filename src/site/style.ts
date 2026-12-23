@@ -25,7 +25,7 @@ figure{margin:0;min-width:0}figcaption{display:flex;flex-direction:column;line-h
 .chart .budget{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
 .chart .line{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .chart .dot{fill:var(--series);stroke:var(--surface);stroke-width:2}.chart .now{r:5px}
-.chart .hit{fill:transparent}.chart .cross{stroke:var(--muted);stroke-width:1;visibility:hidden}.chart .pt:hover .cross{visibility:visible}
+.chart .hit{fill:transparent}.chart .cross,.chart .dot{pointer-events:none}.chart .cross{stroke:var(--muted);stroke-width:1;visibility:hidden}.chart .pt:hover .cross{visibility:visible}
 #tip{position:fixed;z-index:3;pointer-events:none;max-width:300px;background:var(--text);color:var(--surface);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;white-space:pre-line}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px}
 table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0}

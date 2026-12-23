@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-23T07:48:18.619Z",
+  "ranAt": "2026-12-23T08:40:24.027Z",
   "environment": "local",
   "outcomes": [
     {
@@ -204,8 +204,10 @@
       "change": "The page waits for a slow script before it shows anything",
       "expected": "blocked",
       "reason": "lcp",
-      "blockedBy": [],
-      "asExpected": false
+      "blockedBy": [
+        "lcp"
+      ],
+      "asExpected": true
     },
     {
       "id": "jumping-page",

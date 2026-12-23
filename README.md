@@ -5,6 +5,8 @@ Checks that stop a pull request when it makes a site **harder to use with a disa
 
 **Live dashboard:** https://khushkelowna.github.io/a11y-perf-gates/
 
+![The dashboard: 25 open accessibility problems, four speed metrics within budget, and their trend over 11 commits](docs/images/dashboard.png)
+
 Most teams find these problems late: in an audit, or when a customer complains. This gate finds them
 on the pull request, names the element, and says what was measured. It blocks only what the pull
 request adds, so a team with old problems can switch it on today and fix the backlog at its own pace.
@@ -87,7 +89,8 @@ npm run build && npm run check:site   # the dashboard, and its own accessibility
 
 Each point is a real measurement of a real commit on the radar's main branch, checked out, built and
 measured the same way as in the gate. The [weekly workflow](.github/workflows/trend.yml) adds the
-commits that have no record yet. Timings from different machines are never mixed in one chart.
+commits that have no record yet. Timings from different kinds of machine are never mixed in one
+chart.
 
 ## Built with Claude Code
 

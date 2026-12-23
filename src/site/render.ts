@@ -133,7 +133,7 @@ export function renderSite(model: SiteModel): string {
 <main id="main">
 <header>
 <h1>Can everyone use it, and is it fast?</h1>
-<p>${e(model.config.site)} is checked on every pull request. A change that adds an accessibility problem or slows a page down cannot pass the gate. This page shows how <a href="${e(model.siteUrl)}">the site</a> has done over its last ${plural(model.records.length, "main-branch commit")}.</p>
+<p>${e(model.config.site)} is checked on every pull request. A change that adds an accessibility problem the checks can detect, or slows a page down, fails the gate. This page shows how <a href="${e(model.siteUrl)}">the site</a> has done over its last ${plural(model.records.length, "main-branch commit")}.</p>
 <p class="note">Latest: <a href="${e(model.siteUrl)}/commit/${e(latest.commit)}">${e(latest.commit.slice(0, 7))}</a> from ${e(day(latest.committedAt))}, measured ${e(day(latest.measuredAt))} (${e(latest.environment === "github-actions" ? "on GitHub Actions" : "on a development machine")}, median of ${plural(latest.runs, "run")})</p>
 </header>
 
@@ -146,7 +146,7 @@ ${(["lcp", "tbt", "cls", "script-kb"] as const).map((id) => metricTile(model, la
 </section>
 
 <section aria-labelledby="trend"><h2 id="trend">Trend by commit</h2>
-<p class="note">Performance charts show the slowest page of each commit. Point at a chart for every page's value, or open the table below.</p>
+<p class="note">Performance charts show the slowest page of each commit. Point at a chart for every page's value, or open the table below. Small differences in timing come from the build machine, which is why the gate always measures both versions on the same one.</p>
 <div class="charts">
 ${trendChart(model, "Accessibility problems", "elements with a problem, all pages", (p) => p.problems.length, problemCount, (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1)))}
 ${CHARTED.map((id) => trendChart(model, METRICS[id].name, METRICS[id].plain, (p) => p.metrics[id], (r) => worst(r, (p) => p.metrics[id]).metrics[id], (v) => formatMetric(id, v), metrics[id].budget)).join("\n")}

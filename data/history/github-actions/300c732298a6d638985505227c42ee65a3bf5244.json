@@ -1,0 +1,377 @@
+{
+  "commit": "300c732298a6d638985505227c42ee65a3bf5244",
+  "committedAt": "2026-12-17T17:55:45-07:00",
+  "title": "Merge pull request #13 from KhushKelowna/claude/project-thread-nsbi2c",
+  "environment": "github-actions",
+  "measuredAt": "2026-12-23T08:26:44.703Z",
+  "runs": 5,
+  "pages": [
+    {
+      "page": "home",
+      "problems": [
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".uppercase",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".items-baseline > .text-sm.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "tr[data-testid=\"flaky-row-t1\"] > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "tr[data-testid=\"flaky-row-t2\"] > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "tr[data-testid=\"flaky-row-t3\"] > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "tr[data-testid=\"flaky-row-t4\"] > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "tr[data-testid=\"flaky-row-t5\"] > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "td:nth-child(3) > .text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".underline",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "home",
+          "rule": "scrollable-region-focusable",
+          "impact": "serious",
+          "element": ".overflow-x-auto",
+          "problem": "Scrollable region must have keyboard access",
+          "detail": "Element should have focusable content Element should be focusable",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+          "views": [
+            "mobile-light",
+            "mobile-dark"
+          ]
+        }
+      ],
+      "needsReview": 7,
+      "metrics": {
+        "lcp": 1480.664,
+        "tbt": 18.213,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 208.25,
+        "requests": 14
+      }
+    },
+    {
+      "page": "dashboard",
+      "problems": [
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".uppercase",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "figcaption",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(1) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(2) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(3) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(4) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(5) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(6) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(7) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(8) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(9) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "dashboard",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".border-t[data-testid=\"flaky-row\"]:nth-child(10) > td:nth-child(1) > .font-mono.text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        }
+      ],
+      "needsReview": 11,
+      "metrics": {
+        "lcp": 1460.324,
+        "tbt": 19.858,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 221.576,
+        "requests": 19
+      }
+    },
+    {
+      "page": "test-detail",
+      "problems": [
+        {
+          "page": "test-detail",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": ".font-mono",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "test-detail",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "div > .text-zinc-500",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        },
+        {
+          "page": "test-detail",
+          "rule": "color-contrast",
+          "impact": "serious",
+          "element": "section[aria-labelledby=\"history-heading\"] > p",
+          "problem": "Elements must meet minimum color contrast ratio thresholds",
+          "detail": "Element has insufficient color contrast of 4.1 (foreground color: #71717b, background color: #0a0a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "views": [
+            "desktop-dark",
+            "mobile-dark"
+          ]
+        }
+      ],
+      "needsReview": 50,
+      "metrics": {
+        "lcp": 1481.074,
+        "tbt": 22.744,
+        "cls": 0,
+        "script-kb": 140.795,
+        "total-kb": 215.311,
+        "requests": 15
+      }
+    }
+  ]
+}
