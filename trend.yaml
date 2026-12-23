@@ -1,0 +1,13 @@
+# How the trend measures the site's past commits (REQ-TREND-001).
+repository: KhushKelowna/flaky-test-radar
+branch: main
+# The first commit with demo data, so every page has something on it.
+since: b3a82218587a7e102f11d556f7914e716b970d82
+# Run in a checkout of each commit. DATABASE_URL must point at a Postgres database of its own.
+setup:
+  - npm ci
+  - npm run db:deploy
+  - npm run db:seed-demo
+  - npm run build
+start: npm start -- -p 3100
+url: http://localhost:3100

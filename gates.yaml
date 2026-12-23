@@ -1,0 +1,34 @@
+# What the gates check on Flaky Test Radar, and what blocks a pull request.
+site: Flaky Test Radar
+pages:
+  - id: home
+    path: /
+    ready: '[data-testid="hero-title"]'
+  - id: dashboard
+    path: /dashboard?project=demo-shop
+    ready: '[data-testid="flaky-row"]'
+  - id: test-detail
+    follow:
+      from: /dashboard?project=demo-shop
+      link: '[data-testid="flaky-row-link"]'
+    ready: '[data-testid="test-name"]'
+
+accessibility:
+  views:
+    - { id: desktop-light, width: 1280, height: 800, scheme: light }
+    - { id: desktop-dark, width: 1280, height: 800, scheme: dark }
+    - { id: mobile-light, width: 390, height: 844, scheme: light }
+    - { id: mobile-dark, width: 390, height: 844, scheme: dark }
+  waivers: []
+
+performance:
+  runs: 5
+  # budget: Google's "good" limit for LCP and CLS, and Lighthouse's for TBT.
+  # A change blocks when it is worse by more than the larger of `amount` and `percent`.
+  metrics:
+    lcp: { budget: 2500, amount: 250, percent: 10 }
+    tbt: { budget: 200, amount: 100, percent: 25 }
+    cls: { budget: 0.1, amount: 0.02, percent: 0 }
+    script-kb: { budget: 300, amount: 10, percent: 5 }
+    total-kb: { budget: 600, amount: 25, percent: 5 }
+    requests: { budget: 40, amount: 3, percent: 10 }
