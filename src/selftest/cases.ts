@@ -101,7 +101,8 @@ export const CASES: SelfTestCase[] = [
     kind: "performance",
     change: "A banner appears late and pushes the page down",
     expect: { metric: "cls" },
-    edit: swap("</body>", '<script>setTimeout(()=>{const b=document.createElement("div");b.style.height="260px";b.textContent="School is closed on Friday";document.body.prepend(b)},300)</script>\n</body>'),
+    // Later than the first paint on the slowed-down network. At 300 ms it came with the first paint and nothing moved.
+    edit: swap("</body>", '<script>setTimeout(()=>{const b=document.createElement("div");b.style.height="260px";b.textContent="School is closed on Friday";document.body.prepend(b)},1500)</script>\n</body>'),
   },
   {
     id: "huge-image",

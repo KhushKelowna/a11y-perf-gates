@@ -27,8 +27,11 @@ async function runCase(testCase: SelfTestCase, config: Config): Promise<Outcome>
     const measured = await measureBuilds({ base: base.url, candidate: candidate.url }, config, only);
     if (testCase.kind === "accessibility" && measured.base.accessibility.findings.length > 0) throw new Error(`the unchanged fixture has problems: ${JSON.stringify(measured.base.accessibility.findings)}`);
     // Only one kind is measured, so the other has nothing to compare.
-    const outcome = judge(testCase, decide(config, measured.base, measured.candidate, new Date().toISOString().slice(0, 10)));
+    const result = decide(config, measured.base, measured.candidate, new Date().toISOString().slice(0, 10));
+    const outcome = judge(testCase, result);
     console.log(`${outcome.asExpected ? "ok  " : "FAIL"} ${outcome.id}: ${outcome.expected}${outcome.reason ? ` for ${outcome.reason}` : ""}, blocked by ${outcome.blockedBy.join(", ") || "nothing"}`);
+    // The measured values, so a failure on another machine can be understood from its log.
+    if (!outcome.asExpected) console.log(JSON.stringify(result));
     return outcome;
   } finally {
     await Promise.all([base.close(), candidate.close()]);

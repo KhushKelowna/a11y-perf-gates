@@ -98,6 +98,7 @@ What went wrong on the way:
 | --- | --- |
 | Lighthouse's default mode estimates server time for the whole site. It reported 0.8 s for a page that waited 1.5 s for a slow script. | The self-test's "late-content" case passed the gate when it had to be blocked. The gate now slows the network for real. |
 | The radar's text was too faint in dark mode on every page. Its accessibility test only looked at light mode. | The first run of this gate, which checks both. |
+| The self-test's "jumping page" did not jump: its banner arrived together with the first paint. | CI ran the self-test after the switch to a slowed network, and the case was not blocked. The banner now arrives later. |
 
 ## License
 
