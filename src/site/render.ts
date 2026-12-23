@@ -18,6 +18,9 @@ export interface SiteModel {
   sourceUrl: string;
 }
 
+/** Requests stay in the table: they say little that the size does not. */
+const CHARTED = METRIC_IDS.filter((id) => id !== "requests");
+
 type PageRecord = HistoryRecord["pages"][number];
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -146,7 +149,7 @@ ${(["lcp", "tbt", "cls", "script-kb"] as const).map((id) => metricTile(model, la
 <p class="note">Performance charts show the slowest page of each commit. Point at a chart for every page's value, or open the table below.</p>
 <div class="charts">
 ${trendChart(model, "Accessibility problems", "elements with a problem, all pages", (p) => p.problems.length, problemCount, (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1)))}
-${METRIC_IDS.map((id) => trendChart(model, METRICS[id].name, METRICS[id].plain, (p) => p.metrics[id], (r) => worst(r, (p) => p.metrics[id]).metrics[id], (v) => formatMetric(id, v), metrics[id].budget)).join("\n")}
+${CHARTED.map((id) => trendChart(model, METRICS[id].name, METRICS[id].plain, (p) => p.metrics[id], (r) => worst(r, (p) => p.metrics[id]).metrics[id], (v) => formatMetric(id, v), metrics[id].budget)).join("\n")}
 </div>
 ${valueTable(model)}
 </section>
