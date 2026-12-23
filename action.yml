@@ -1,0 +1,38 @@
+name: Accessibility and performance gate
+description: >
+  Compares a pull request's build with its base build and fails when the change adds an
+  accessibility problem or makes a page slower. Both builds must already be running.
+inputs:
+  base-url:
+    description: Address of the running base build, e.g. http://localhost:3001
+    required: true
+  url:
+    description: Address of the running pull request build, e.g. http://localhost:3002
+    required: true
+  config:
+    description: Path to a gates.yaml in the calling repository. Default is this action's own, for Flaky Test Radar.
+    default: ""
+  out:
+    description: Folder for gate.md and gate.json
+    default: reports
+runs:
+  using: composite
+  steps:
+    - name: Install the gate
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --omit=dev --no-audit --no-fund
+        npx playwright install --with-deps chromium
+    - name: Compare the builds
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        BASE_URL: ${{ inputs.base-url }}
+        CANDIDATE_URL: ${{ inputs.url }}
+        CONFIG: ${{ inputs.config }}
+        OUT: ${{ inputs.out }}
+      run: |
+        "$ACTION_PATH/node_modules/.bin/tsx" "$ACTION_PATH/scripts/gate.ts" \
+          --base "$BASE_URL" --candidate "$CANDIDATE_URL" \
+          --config "${CONFIG:-$ACTION_PATH/gates.yaml}" --out "$OUT"

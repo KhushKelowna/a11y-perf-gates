@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # REQ-CI-001: static checks, unit tests, and the dashboard's own accessibility (REQ-TREND-004).
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Validate configuration and records
+        run: npm run validate
+      - name: Build the dashboard
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check the dashboard's own accessibility
+        run: npm run check:site
+
+  # REQ-SELF: the gate must block seeded regressions and let harmless changes through.
+  # Timed cases run on machines of their own, so they do not disturb each other.
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["--only accessibility", "--only performance --shard 1/2", "--only performance --shard 2/2"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Self-test
+        run: npm run selftest -- ${{ matrix.part }}
+
+  # REQ-CI-002: the action works from another workflow: it passes an unchanged site and blocks a bad change.
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start the fixture three times
+        run: |
+          npm run fixture -- 4001 > /dev/null &
+          npm run fixture -- 4002 > /dev/null &
+          npm run fixture -- 4003 missing-label > /dev/null &
+          for port in 4001 4002 4003; do
+            curl --silent --fail --output /dev/null --retry 20 --retry-delay 1 --retry-all-errors "http://127.0.0.1:$port/"
+          done
+      - name: An unchanged site passes
+        uses: ./
+        with:
+          base-url: http://127.0.0.1:4001
+          url: http://127.0.0.1:4002
+          config: fixtures/gates.yaml
+      - name: A page that lost a label is blocked
+        id: blocked
+        continue-on-error: true
+        uses: ./
+        with:
+          base-url: http://127.0.0.1:4001
+          url: http://127.0.0.1:4003
+          config: fixtures/gates.yaml
+          out: reports/blocked
+      - name: The gate blocked it for the missing label
+        env:
+          OUTCOME: ${{ steps.blocked.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          jq --exit-status '.result.accessibility.added | map(.rule) == ["label"]' reports/blocked/gate.json
